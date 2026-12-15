@@ -4,39 +4,235 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>버튜버 이름 | Official Profile</title>
+    <title>Vtuber Profile</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <header>
-        <h1>버튜버 이름</h1>
-        <p>Virtual YouTuber Profile</p>
-    </header>
+    <div class="page-container">
 
-    <main>
-        <section id="profile">
-            <h2>PROFILE</h2>
-            <p>안녕하세요! 버튜버 이름입니다.</p>
-            <p>생일 : 1월 1일</p>
-            <p>데뷔일 : 2026년 1월 1일</p>
+        <!-- 홈페이지 타이틀 -->
+        <header class="site-header">
+            <span>CHARACTER DATABASE</span>
+            <span>NO. 001</span>
+        </header>
+
+        <!-- 캐릭터 대표 영역 : 항상 표시 -->
+        <section class="character-header">
+
+            <div class="character-image">
+                <img src="images/main.png" alt="캐릭터 이미지">
+            </div>
+
+            <div class="character-identity">
+                <p class="category">VIRTUAL YOUTUBER</p>
+                <h1>버튜버 이름</h1>
+                <p class="description">
+                    캐릭터를 대표하는 한 줄 소개
+                </p>
+
+                <div class="character-tags">
+                    <span>VTUBER</span>
+                    <span>STREAMER</span>
+                </div>
+            </div>
+
         </section>
 
-        <section id="about">
-            <h2>ABOUT</h2>
-            <p>여기에 캐릭터와 활동에 대한 소개를 작성하세요.</p>
-        </section>
+        <!-- 탭 메뉴 -->
+        <nav class="tab-navigation" role="tablist">
 
-        <section id="links">
-            <h2>LINKS</h2>
-            <a href="https://www.youtube.com/">YouTube</a>
-            <a href="https://x.com/">X (Twitter)</a>
-        </section>
-    </main>
+            <button class="tab-button active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="profile"
+                data-tab="profile">
+                PROFILE
+            </button>
 
-    <footer>
-        <p>© 2026 버튜버 이름</p>
-    </footer>
+            <button class="tab-button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="story"
+                data-tab="story">
+                STORY
+            </button>
+
+            <button class="tab-button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="details"
+                data-tab="details">
+                DETAILS
+            </button>
+
+            <button class="tab-button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="gallery"
+                data-tab="gallery">
+                GALLERY
+            </button>
+
+        </nav>
+
+        <!-- 탭 콘텐츠 -->
+        <main class="tab-content">
+
+            <!-- PROFILE -->
+            <section class="tab-panel active"
+                id="profile"
+                role="tabpanel">
+
+                <h2>Profile</h2>
+                <p class="panel-description">
+                    캐릭터의 기본 정보를 소개합니다.
+                </p>
+
+                <div class="information-grid">
+
+                    <div class="information-card">
+                        <span>NAME</span>
+                        <strong>버튜버 이름</strong>
+                    </div>
+
+                    <div class="information-card">
+                        <span>BIRTHDAY</span>
+                        <strong>01.01</strong>
+                    </div>
+
+                    <div class="information-card">
+                        <span>HEIGHT</span>
+                        <strong>160 cm</strong>
+                    </div>
+
+                    <div class="information-card">
+                        <span>DEBUT</span>
+                        <strong>2026.01.01</strong>
+                    </div>
+
+                    <div class="information-card">
+                        <span>FANDOM</span>
+                        <strong>팬덤명</strong>
+                    </div>
+
+                    <div class="information-card">
+                        <span>PLATFORM</span>
+                        <strong>YouTube</strong>
+                    </div>
+
+                </div>
+
+                <div class="sub-section">
+                    <h3>Social Links</h3>
+                    <div class="social-links">
+                        <a href="https://www.youtube.com/">YouTube</a>
+                        <a href="https://x.com/">X (Twitter)</a>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- STORY -->
+            <section class="tab-panel"
+                id="story"
+                role="tabpanel"
+                hidden>
+
+                <h2>Story</h2>
+                <p class="panel-description">
+                    캐릭터의 이야기와 설정
+                </p>
+
+                <div class="text-card">
+                    <h3>Introduction</h3>
+                    <p>
+                        이곳에 캐릭터의 자기소개를 작성합니다.
+                    </p>
+                </div>
+
+                <div class="text-card">
+                    <h3>Background</h3>
+                    <p>
+                        이곳에 캐릭터의 세계관과 배경 이야기를 작성합니다.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- DETAILS -->
+            <section class="tab-panel"
+                id="details"
+                role="tabpanel"
+                hidden>
+
+                <h2>Details</h2>
+                <p class="panel-description">
+                    캐릭터의 취향과 특징
+                </p>
+
+                <div class="information-grid">
+
+                    <div class="information-card">
+                        <span>LIKE</span>
+                        <strong>좋아하는 것</strong>
+                    </div>
+
+                    <div class="information-card">
+                        <span>DISLIKE</span>
+                        <strong>싫어하는 것</strong>
+                    </div>
+
+                    <div class="information-card">
+                        <span>HOBBY</span>
+                        <strong>취미</strong>
+                    </div>
+
+                    <div class="information-card">
+                        <span>SKILL</span>
+                        <strong>특기</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- GALLERY -->
+            <section class="tab-panel"
+                id="gallery"
+                role="tabpanel"
+                hidden>
+
+                <h2>Gallery</h2>
+                <p class="panel-description">
+                    캐릭터 일러스트와 이미지
+                </p>
+
+                <div class="gallery-grid">
+
+                    <div class="gallery-placeholder">
+                        MAIN ILLUSTRATION
+                    </div>
+
+                    <div class="gallery-placeholder">
+                        CHARACTER ART
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer class="site-footer">
+            <p>© 2026 Vtuber Name</p>
+            <p>All Rights Reserved.</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
