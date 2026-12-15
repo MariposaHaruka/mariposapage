@@ -42,6 +42,7 @@ h1 em { font-style: normal; color: var(--accent); }
 .arrow { font-size: 17px; color: var(--accent); }
 .hero-art { position: absolute; right: 7%; top: 8%; width: 42%; height: 82%; display: grid; place-items: center; }
 .art-placeholder { width: 74%; height: 90%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; background: linear-gradient(145deg,#8e789b44,#e7a9c622); border: 1px solid #e7a9c655; clip-path: polygon(12% 0,88% 0,100% 14%,100% 86%,88% 100%,12% 100%,0 86%,0 14%); }
+.art-placeholder img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .art-placeholder span, .art-placeholder small { color: #d5c4d8; font-size: 9px; letter-spacing: .18em; }
 .art-placeholder strong { font-size: clamp(18px,2vw,28px); letter-spacing: .06em; }
 .art-orbit { position: absolute; border: 1px solid #e7a9c644; border-radius: 50%; width: 92%; height: 92%; transform: rotate(-22deg); }
