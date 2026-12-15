@@ -1,64 +1,94 @@
+(() => {
+  const deck = document.querySelector(".deck");
+  const cards = [...document.querySelectorAll(".page-card")];
+  const dots = [...document.querySelectorAll(".page-dot")];
+  const prevButton = document.querySelector(".nav-arrow.prev");
+  const nextButton = document.querySelector(".nav-arrow.next");
+  const currentLabel = document.querySelector(".current-page");
+  const progress = document.querySelector(".progress-fill");
+  const progressTrack = document.querySelector(".progress-track");
+  let current = 0;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let wheelLocked = false;
 
-const tabButtons = document.querySelectorAll(".tab-button");
-const tabPanels = document.querySelectorAll(".tab-panel");
+  function showPage(index) {
+    const next = Math.max(0, Math.min(cards.length - 1, index));
+    if (next === current) return;
+    const old = current;
+    current = next;
 
-let currentIndex = 0;
-let isAnimating = false;
-
-const animationDuration = 400;
-
-function changeTab(nextIndex) {
-    if (isAnimating) return;
-    if (nextIndex < 0 || nextIndex >= tabPanels.length) return;
-    if (nextIndex === currentIndex) return;
-
-    isAnimating = true;
-
-    const currentPanel = tabPanels[currentIndex];
-    const nextPanel = tabPanels[nextIndex];
-
-    // 다음 탭으로 이동하는지 이전 탭으로 이동하는지 판단
-    const isNext = nextIndex > currentIndex;
-
-    // 방향별 애니메이션 설정
-    const currentClasses = isNext
-        ? ["text-out-down", "image-out-right"]
-        : ["text-out-up", "image-out-left"];
-
-    const nextClasses = isNext
-        ? ["text-in-up", "image-in-left"]
-        : ["text-in-down", "image-in-right"];
-
-    // 다음 패널을 먼저 표시
-    nextPanel.hidden = false;
-
-    // 현재 패널과 다음 패널에 애니메이션 적용
-    currentPanel.classList.add(...currentClasses);
-    nextPanel.classList.add(...nextClasses);
-
-    // 탭 버튼 상태 변경
-    tabButtons.forEach((button, index) => {
-        const selected = index === nextIndex;
-
-        button.classList.toggle("active", selected);
-        button.setAttribute("aria-selected", String(selected));
+    cards.forEach((card, i) => {
+      card.classList.toggle("is-active", i === current);
+      card.classList.toggle("was-before", i < current);
+      card.setAttribute("aria-hidden", i === current ? "false" : "true");
     });
-
-    // 애니메이션 종료 후 정리
-    setTimeout(() => {
-        currentPanel.hidden = true;
-
-        currentPanel.classList.remove(...currentClasses);
-        nextPanel.classList.remove(...nextClasses);
-
-        currentIndex = nextIndex;
-        isAnimating = false;
-    }, animationDuration);
-}
-
-// 탭 버튼 이벤트
-tabButtons.forEach((button, index) => {
-    button.addEventListener("click", () => {
-        changeTab(index);
+    dots.forEach((dot, i) => {
+      dot.classList.toggle("active", i === current);
+      dot.setAttribute("aria-current", i === current ? "page" : "false");
     });
-});
+    currentLabel.textContent = String(current + 1).padStart(2, "0");
+    progress.style.width = `${((current + 1) / cards.length) * 100}%`;
+    progressTrack.setAttribute("aria-valuenow", String(current + 1));
+    prevButton.disabled = current === 0;
+    nextButton.disabled = current === cards.length - 1;
+    history.replaceState(null, "", `#${cards[current].id}`);
+  }
+
+  prevButton.addEventListener("click", () => showPage(current - 1));
+  nextButton.addEventListener("click", () => showPage(current + 1));
+  document.querySelectorAll("[data-go]").forEach(control => {
+    control.addEventListener("click", () => showPage(Number(control.dataset.go)));
+  });
+
+  // 키보드 좌우 방향키로 페이지 이동
+  document.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight") showPage(current + 1);
+    if (event.key === "ArrowLeft") showPage(current - 1);
+  });
+
+  // PC 마우스 휠: 세로 휠을 카드 이동으로 변환
+  deck.addEventListener("wheel", event => {
+    if (Math.abs(event.deltaY) < 18 && Math.abs(event.deltaX) < 18) return;
+    if (wheelLocked) return;
+    event.preventDefault();
+    wheelLocked = true;
+    const direction = Math.abs(event.deltaX) > Math.abs(event.deltaY)
+      ? event.deltaX : event.deltaY;
+    showPage(current + (direction > 0 ? 1 : -1));
+    window.setTimeout(() => { wheelLocked = false; }, 650);
+  }, { passive: false });
+
+  // 모바일 터치 스와이프
+  deck.addEventListener("touchstart", event => {
+    touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
+  }, { passive: true });
+
+  deck.addEventListener("touchend", event => {
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    const dy = event.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      showPage(current + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  // URL 해시로 직접 진입할 경우 해당 카드 표시
+  const initialId = window.location.hash.slice(1);
+  const initialIndex = cards.findIndex(card => card.id === initialId);
+  if (initialIndex >= 0) {
+    current = initialIndex;
+    cards.forEach((card, i) => {
+      card.classList.toggle("is-active", i === current);
+      card.setAttribute("aria-hidden", i === current ? "false" : "true");
+    });
+    dots.forEach((dot, i) => dot.classList.toggle("active", i === current));
+    currentLabel.textContent = String(current + 1).padStart(2, "0");
+    progress.style.width = `${((current + 1) / cards.length) * 100}%`;
+    progressTrack.setAttribute("aria-valuenow", String(current + 1));
+    prevButton.disabled = current === 0;
+    nextButton.disabled = current === cards.length - 1;
+  } else {
+    cards.forEach((card, i) => card.setAttribute("aria-hidden", i === 0 ? "false" : "true"));
+  }
+})();
