@@ -2,60 +2,63 @@
 const tabButtons = document.querySelectorAll(".tab-button");
 const tabPanels = document.querySelectorAll(".tab-panel");
 
-// 탭 순서
-const tabIds = ["profile", "story", "details", "gallery"];
+let currentIndex = 0;
+let isAnimating = false;
 
-let currentTabIndex = 0;
+const animationDuration = 400;
 
-// 탭 전환 함수
-function changeTab(index) {
-    if (index < 0 || index >= tabIds.length) return;
+function changeTab(nextIndex) {
+    if (isAnimating) return;
+    if (nextIndex < 0 || nextIndex >= tabPanels.length) return;
+    if (nextIndex === currentIndex) return;
 
-    currentTabIndex = index;
+    isAnimating = true;
 
-    tabButtons.forEach((button, i) => {
-        button.classList.toggle("active", i === index);
-        button.setAttribute("aria-selected", i === index);
+    const currentPanel = tabPanels[currentIndex];
+    const nextPanel = tabPanels[nextIndex];
+
+    // 다음 탭으로 이동하는지 이전 탭으로 이동하는지 판단
+    const isNext = nextIndex > currentIndex;
+
+    // 방향별 애니메이션 설정
+    const currentClasses = isNext
+        ? ["text-out-down", "image-out-right"]
+        : ["text-out-up", "image-out-left"];
+
+    const nextClasses = isNext
+        ? ["text-in-up", "image-in-left"]
+        : ["text-in-down", "image-in-right"];
+
+    // 다음 패널을 먼저 표시
+    nextPanel.hidden = false;
+
+    // 현재 패널과 다음 패널에 애니메이션 적용
+    currentPanel.classList.add(...currentClasses);
+    nextPanel.classList.add(...nextClasses);
+
+    // 탭 버튼 상태 변경
+    tabButtons.forEach((button, index) => {
+        const selected = index === nextIndex;
+
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-selected", String(selected));
     });
 
-    tabPanels.forEach((panel, i) => {
-        panel.hidden = i !== index;
-        panel.classList.toggle("active", i === index);
-    });
+    // 애니메이션 종료 후 정리
+    setTimeout(() => {
+        currentPanel.hidden = true;
+
+        currentPanel.classList.remove(...currentClasses);
+        nextPanel.classList.remove(...nextClasses);
+
+        currentIndex = nextIndex;
+        isAnimating = false;
+    }, animationDuration);
 }
 
-// 탭 버튼 클릭
+// 탭 버튼 이벤트
 tabButtons.forEach((button, index) => {
     button.addEventListener("click", () => {
         changeTab(index);
     });
-});
-
-// 좌우 스와이프
-const content = document.querySelector(".tab-content");
-
-let startX = 0;
-let startY = 0;
-
-content.addEventListener("touchstart", (event) => {
-    startX = event.touches[0].clientX;
-    startY = event.touches[0].clientY;
-}, { passive: true });
-
-content.addEventListener("touchend", (event) => {
-    const endX = event.changedTouches[0].clientX;
-    const endY = event.changedTouches[0].clientY;
-
-    const diffX = endX - startX;
-    const diffY = endY - startY;
-
-    // 세로 스크롤이 더 큰 경우 무시
-    if (Math.abs(diffX) < 60) return;
-    if (Math.abs(diffX) < Math.abs(diffY)) return;
-
-    if (diffX < 0) {
-        changeTab(currentTabIndex + 1);
-    } else {
-        changeTab(currentTabIndex - 1);
-    }
 });
