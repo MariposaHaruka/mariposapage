@@ -160,7 +160,7 @@ h1 em { font-style: normal; color: var(--accent); }
   .page-card.home-card {
     justify-content: flex-start;
     align-items: flex-start;
-    padding-top: 18px;
+    padding-top: 30px;
   }
   .page-card.home-card .home-copy {
     width: 100%;
@@ -175,7 +175,7 @@ h1 em { font-style: normal; color: var(--accent); }
     left: 0;
     right: 0;
     top: auto;
-    bottom: 32px;
+    bottom: 17px;
     width: 100%;
     height: 55%;
     opacity: 1;
