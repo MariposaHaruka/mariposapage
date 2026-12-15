@@ -326,3 +326,165 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =========================
+   PAGE TRANSITION
+========================= */
+
+.tab-content {
+    display: grid;
+    position: relative;
+    overflow: hidden;
+    min-height: 380px;
+}
+
+/* 모든 페이지를 같은 위치에 겹쳐 놓기 */
+.tab-panel {
+    grid-area: 1 / 1;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 30px;
+    align-items: center;
+    min-width: 0;
+    width: 100%;
+}
+
+.tab-panel[hidden] {
+    display: none;
+}
+
+/* 텍스트와 이미지 영역 */
+.panel-copy,
+.panel-visual {
+    min-width: 0;
+    will-change: transform, opacity;
+}
+
+.panel-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.panel-visual img {
+    display: block;
+    max-width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+}
+
+/* =========================
+   NEXT PAGE
+========================= */
+
+/* 이전 텍스트: 아래로 */
+.tab-panel.text-out-down .panel-copy {
+    animation: textOutDown 0.4s ease both;
+}
+
+/* 다음 텍스트: 위에서 */
+.tab-panel.text-in-up .panel-copy {
+    animation: textInUp 0.4s ease both;
+}
+
+/* 이전 이미지: 오른쪽으로 */
+.tab-panel.image-out-right .panel-visual {
+    animation: imageOutRight 0.4s ease both;
+}
+
+/* 다음 이미지: 왼쪽에서 */
+.tab-panel.image-in-left .panel-visual {
+    animation: imageInLeft 0.4s ease both;
+}
+
+/* =========================
+   PREVIOUS PAGE
+========================= */
+
+/* 이전 텍스트: 위로 */
+.tab-panel.text-out-up .panel-copy {
+    animation: textOutUp 0.4s ease both;
+}
+
+/* 다음 텍스트: 아래에서 */
+.tab-panel.text-in-down .panel-copy {
+    animation: textInDown 0.4s ease both;
+}
+
+/* 이전 이미지: 왼쪽으로 */
+.tab-panel.image-out-left .panel-visual {
+    animation: imageOutLeft 0.4s ease both;
+}
+
+/* 다음 이미지: 오른쪽에서 */
+.tab-panel.image-in-right .panel-visual {
+    animation: imageInRight 0.4s ease both;
+}
+
+/* =========================
+   ANIMATION KEYFRAMES
+========================= */
+
+@keyframes textOutDown {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(55px); opacity: 0; }
+}
+
+@keyframes textInUp {
+    from { transform: translateY(-55px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes textOutUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-55px); opacity: 0; }
+}
+
+@keyframes textInDown {
+    from { transform: translateY(55px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes imageOutRight {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100px); opacity: 0; }
+}
+
+@keyframes imageInLeft {
+    from { transform: translateX(-100px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes imageOutLeft {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(-100px); opacity: 0; }
+}
+
+@keyframes imageInRight {
+    from { transform: translateX(100px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* 모바일 */
+@media (max-width: 650px) {
+    .tab-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .tab-content {
+        min-height: 500px;
+    }
+
+    .panel-visual img {
+        max-height: 220px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tab-panel[class*="text-"] .panel-copy,
+    .tab-panel[class*="image-"] .panel-visual {
+        animation-duration: 0.01ms;
+    }
+}
+
