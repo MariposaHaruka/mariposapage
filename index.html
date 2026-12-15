@@ -1,199 +1,162 @@
 
 <!DOCTYPE html>
 <html lang="ko">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Vtuber Profile</title>
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="images/favicon.png">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171521">
+  <meta name="description" content="버튜버 개인 홈페이지">
+  <title>YOUR NAME — Official Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
+body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="홈으로 이동">YOUR NAME<span> .</span></a>
+      <div class="topbar-right">
+        <span class="status-dot"></span>
+        <span class="status-label">VTUBER / CREATOR</span>
+        <button class="sound-toggle" type="button" aria-label="사운드 설정" title="사운드 설정">♪</button>
+      </div>
+    </header>
 
-
-<body>
-
-    <div class="page-container">
-
-        <!-- 홈페이지 타이틀 -->
-        <header class="site-header">
-            <span>CHARACTER DATABASE</span>
-            <span>NO. 001</span>
-        </header>
-
-        <!-- 캐릭터 대표 영역 : 항상 표시 -->
-        <section class="character-header">
-
-            <div class="character-image">
-                <img src="images/main.png" alt="캐릭터 이미지">
+    <main>
+      <section class="deck" aria-label="홈페이지 페이지 탐색">
+        <article class="page-card home-card is-active" id="home" data-title="HOME">
+          <div class="home-copy">
+            <p class="eyebrow">WELCOME TO MY LITTLE UNIVERSE</p>
+            <h1>안녕하세요,<br><em>YOUR NAME</em>입니다.</h1>
+            <p class="home-description">게임과 그림, 그리고 좋아하는 것들을 기록하는<br class="desktop-only"> 버튜버 크리에이터의 작은 공간입니다.</p>
+            <button class="discover-button" type="button" data-go="1">
+              <span>EXPLORE THE SITE</span><span class="arrow">↗</span>
+            </button>
+          </div>
+          <div class="hero-art" role="img" aria-label="메인 캐릭터 일러스트 자리">
+            <div class="art-orbit orbit-one"></div>
+            <div class="art-orbit orbit-two"></div>
+            <div class="art-placeholder">
+              <span>MAIN CHARACTER</span>
+              <strong>ILLUSTRATION</strong>
+              <small>이미지를 교체해 주세요</small>
             </div>
+            <span class="hero-index">01 / 07</span>
+          </div>
+          <div class="home-bottom"><span>SCROLL OR SWIPE TO EXPLORE</span><span class="scroll-mark">→ → →</span></div>
+        </article>
 
-            <div class="character-identity">
-                <p class="category">VIRTUAL YOUTUBER</p>
-                <h1>버튜버 이름</h1>
-                <p class="description">
-                    캐릭터를 대표하는 한 줄 소개
-                </p>
-
-                <div class="character-tags">
-                    <span>VTUBER</span>
-                    <span>STREAMER</span>
-                </div>
+        <article class="page-card content-card" id="profile" data-title="PROFILE">
+          <div class="card-heading"><span class="card-number">02 — 07</span><span class="eyebrow">NICE TO MEET YOU</span></div>
+          <div class="content-layout">
+            <div class="visual-panel profile-visual"><div class="visual-label">CHARACTER FILE / 001</div><div class="visual-placeholder">PROFILE<br>IMAGE</div></div>
+            <div class="card-content">
+              <p class="eyebrow">BASIC INFORMATION</p><h2>PROFILE<span>.</span></h2>
+              <p class="lead">화면 너머의 나를 소개합니다.</p>
+              <dl class="profile-list">
+                <div><dt>NAME</dt><dd>YOUR NAME</dd></div>
+                <div><dt>BIRTHDAY</dt><dd>00월 00일</dd></div>
+                <div><dt>HEIGHT</dt><dd>000 cm</dd></div>
+                <div><dt>DEBUT</dt><dd>20XX.XX.XX</dd></div>
+                <div><dt>FAN NAME</dt><dd>FAN NAME</dd></div>
+              </dl>
             </div>
+          </div>
+        </article>
 
-        </section>
+        <article class="page-card content-card" id="story" data-title="STORY">
+          <div class="card-heading"><span class="card-number">03 — 07</span><span class="eyebrow">A TALE TO TELL</span></div>
+          <div class="story-layout">
+            <div class="card-content">
+              <p class="eyebrow">CHARACTER LORE</p><h2>STORY<span>.</span></h2>
+              <p class="lead">이 세계에 오게 된 이유, 그리고 앞으로 써 내려갈 이야기.</p>
+              <div class="story-text">
+                <p>이곳에 캐릭터의 세계관과 과거, 현재의 목표를 적어주세요. 짧은 프롤로그를 먼저 보여주고, 아래에 상세한 설정이나 에피소드를 추가할 수 있습니다.</p>
+                <p>기억하고 싶은 장면과 인물, 세계의 규칙을 차근차근 기록해 보세요.</p>
+              </div>
+              <span class="chapter-tag">CHAPTER 01 — THE BEGINNING</span>
+            </div>
+            <div class="story-art"><span>STORY<br>ARTWORK</span><i>✦</i></div>
+          </div>
+        </article>
 
-        <!-- 탭 메뉴 -->
-        <nav class="tab-navigation" role="tablist">
+        <article class="page-card content-card" id="details" data-title="DETAILS">
+          <div class="card-heading"><span class="card-number">04 — 07</span><span class="eyebrow">THE LITTLE THINGS</span></div>
+          <div class="card-content details-content">
+            <p class="eyebrow">MORE ABOUT ME</p><h2>DETAILS<span>.</span></h2>
+            <p class="lead">사소하지만 나를 이루는 것들.</p>
+            <div class="detail-grid">
+              <section><span class="detail-icon">♡</span><h3>LIKES</h3><p>좋아하는 음식, 음악,<br>계절과 분위기</p></section>
+              <section><span class="detail-icon">✕</span><h3>DISLIKES</h3><p>싫어하는 것과<br>조금 어려워하는 것</p></section>
+              <section><span class="detail-icon">✧</span><h3>HOBBIES</h3><p>그림 그리기, 게임,<br>새로운 취미 탐구</p></section>
+              <section><span class="detail-icon">☼</span><h3>PERSONALITY</h3><p>성격과 특기,<br>나만의 습관</p></section>
+            </div>
+          </div>
+        </article>
 
-            <button class="tab-button active"
-                role="tab"
-                aria-selected="true"
-                aria-controls="profile"
-                data-tab="profile">
-                PROFILE
-            </button>
+        <article class="page-card content-card" id="stream" data-title="STREAM">
+          <div class="card-heading"><span class="card-number">05 — 07</span><span class="eyebrow">LET'S PLAY TOGETHER</span></div>
+          <div class="content-layout">
+            <div class="visual-panel stream-visual"><div class="live-pill"><span></span> ON AIR / SOMETIMES</div><div class="visual-placeholder">STREAM<br>THUMBNAIL</div></div>
+            <div class="card-content">
+              <p class="eyebrow">LIVE & ARCHIVE</p><h2>STREAM<span>.</span></h2>
+              <p class="lead">함께 즐기는 게임과 다양한 방송.</p>
+              <div class="stream-block"><h3>MAIN CONTENTS</h3><p>종합 게임 · 토크 · 그림 방송 · 기타 콘텐츠</p></div>
+              <div class="stream-block"><h3>REGULAR SCHEDULE</h3><p>방송 일정은 공지 및 SNS를 확인해 주세요.</p></div>
+              <a class="text-link" href="#" target="_blank" rel="noreferrer">WATCH STREAMS <span>↗</span></a>
+            </div>
+          </div>
+        </article>
 
-            <button class="tab-button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="story"
-                data-tab="story">
-                STORY
-            </button>
+        <article class="page-card content-card" id="modding" data-title="MODDING">
+          <div class="card-heading"><span class="card-number">06 — 07</span><span class="eyebrow">BUILDING ANOTHER WORLD</span></div>
+          <div class="modding-layout">
+            <div class="card-content">
+              <p class="eyebrow">DEVELOPMENT LOG</p><h2>MODDING<span>.</span></h2>
+              <p class="lead">게임 속 세계를 직접 설계하고 만들어 갑니다.</p>
+              <p class="body-copy">Hearts of Iron IV 모딩 프로젝트를 비롯해 기획, 세계관 설정, 시스템 설계와 개발 과정을 소개합니다.</p>
+              <div class="project-status"><span class="status-dot"></span><span>PROJECT STATUS</span><strong>IN DEVELOPMENT</strong></div>
+              <a class="text-link" href="#" target="_blank" rel="noreferrer">READ DEVLOG <span>↗</span></a>
+            </div>
+            <div class="modding-visual"><span class="code-decoration">&lt;/&gt;</span><span class="visual-caption">WORLD BUILDING<br>· SYSTEM DESIGN ·</span></div>
+          </div>
+        </article>
 
-            <button class="tab-button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="details"
-                data-tab="details">
-                DETAILS
-            </button>
+        <article class="page-card content-card" id="doodles" data-title="DOODLES">
+          <div class="card-heading"><span class="card-number">07 — 07</span><span class="eyebrow">WORK IN PROGRESS</span></div>
+          <div class="card-content doodles-content">
+            <p class="eyebrow">SKETCHBOOK</p><h2>DOODLES<span>.</span></h2>
+            <p class="lead">연습과 낙서, 완성되지 않은 아이디어 보관함.</p>
+            <div class="doodle-grid">
+              <div class="doodle-tile tile-one"><span>SKETCH 001</span></div>
+              <div class="doodle-tile tile-two"><span>STUDY 002</span></div>
+              <div class="doodle-tile tile-three"><span>WIP 003</span></div>
+              <div class="doodle-tile tile-four"><span>DOODLE 004</span></div>
+            </div>
+          </div>
+        </article>
+      </section>
 
-            <button class="tab-button"
-                role="tab"
-                aria-selected="false"
-                aria-controls="gallery"
-                data-tab="gallery">
-                GALLERY
-            </button>
-
-        </nav>
-
-        <!-- 탭 콘텐츠 -->
-        
-        <div class="tab-content">
-        
-            <!-- PROFILE -->
-            <section class="tab-panel active" id="profile">
-        
-                <div class="panel-copy">
-                    <h2>PROFILE</h2>
-        
-                    <div class="info-grid">
-                        <div class="info-card">
-                            <span>NAME</span>
-                            <strong>캐릭터 이름</strong>
-                        </div>
-        
-                        <div class="info-card">
-                            <span>BIRTHDAY</span>
-                            <strong>1월 1일</strong>
-                        </div>
-        
-                        <div class="info-card">
-                            <span>HEIGHT</span>
-                            <strong>160cm</strong>
-                        </div>
-        
-                        <div class="info-card">
-                            <span>DEBUT</span>
-                            <strong>2026.01.01</strong>
-                        </div>
-                    </div>
-        
-                    <p>캐릭터의 기본 프로필을 소개하는 공간입니다.</p>
-                </div>
-        
-                <div class="panel-visual">
-                    <img src="images/profile.png" alt="프로필 이미지">
-                </div>
-        
-            </section>
-        
-        
-            <!-- STORY -->
-            <section class="tab-panel" id="story" hidden>
-        
-                <div class="panel-copy">
-                    <h2>STORY</h2>
-        
-                    <h3>Introduction</h3>
-                    <p>
-                        캐릭터의 소개와 배경 이야기를 작성하는 공간입니다.
-                    </p>
-        
-                    <h3>Background</h3>
-                    <p>
-                        캐릭터의 역사와 설정을 작성하는 공간입니다.
-                    </p>
-                </div>
-        
-                <div class="panel-visual">
-                    <img src="images/story.png" alt="스토리 이미지">
-                </div>
-        
-            </section>
-        
-        
-            <!-- DETAILS -->
-            <section class="tab-panel" id="details" hidden>
-        
-                <div class="panel-copy">
-                    <h2>DETAILS</h2>
-        
-                    <h3>LIKE</h3>
-                    <p>좋아하는 것</p>
-        
-                    <h3>DISLIKE</h3>
-                    <p>싫어하는 것</p>
-        
-                    <h3>HOBBY</h3>
-                    <p>취미</p>
-                </div>
-        
-                <div class="panel-visual">
-                    <img src="images/details.png" alt="상세 이미지">
-                </div>
-        
-            </section>
-        
-        
-            <!-- GALLERY -->
-            <section class="tab-panel" id="gallery" hidden>
-        
-                <div class="panel-copy">
-                    <h2>GALLERY</h2>
-                    <p>캐릭터의 일러스트와 기타 이미지를 모아놓는 공간입니다.</p>
-                </div>
-        
-                <div class="panel-visual">
-                    <img src="images/gallery.png" alt="갤러리 이미지">
-                </div>
-        
-            </section>
-        
+      <nav class="deck-controls" aria-label="페이지 이동">
+        <button class="nav-arrow prev" type="button" aria-label="이전 페이지" disabled>←</button>
+        <div class="page-indicator"><span class="current-page">01</span><span class="indicator-divider">/</span><span>07</span></div>
+        <div class="progress-track" role="progressbar" aria-label="페이지 진행" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1"><span class="progress-fill"></span></div>
+        <div class="page-dots" aria-label="페이지 바로가기">
+          <button class="page-dot active" type="button" data-go="0" aria-label="HOME"></button>
+          <button class="page-dot" type="button" data-go="1" aria-label="PROFILE"></button>
+          <button class="page-dot" type="button" data-go="2" aria-label="STORY"></button>
+          <button class="page-dot" type="button" data-go="3" aria-label="DETAILS"></button>
+          <button class="page-dot" type="button" data-go="4" aria-label="STREAM"></button>
+          <button class="page-dot" type="button" data-go="5" aria-label="MODDING"></button>
+          <button class="page-dot" type="button" data-go="6" aria-label="DOODLES"></button>
         </div>
+        <button class="nav-arrow next" type="button" aria-label="다음 페이지">→</button>
+      </nav>
+    </main>
 
-        <footer class="site-footer">
-            <p>© 2026 Vtuber Name</p>
-            <p>All Rights Reserved.</p>
-        </footer>
-
-    </div>
-
-    <script src="script.js"></script>
-
+    <footer class="footer"><span>© 2026 YOUR NAME. ALL RIGHTS RESERVED.</span><span>MADE WITH ♡</span></footer>
+  </div>
 </body>
 </html>
