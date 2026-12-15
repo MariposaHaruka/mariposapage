@@ -45,7 +45,6 @@ h1 em { font-style: normal; color: var(--accent); }
 .art-placeholder img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .art-placeholder span, .art-placeholder small { color: #d5c4d8; font-size: 9px; letter-spacing: .18em; }
 .art-placeholder strong { font-size: clamp(18px,2vw,28px); letter-spacing: .06em; }
-.art-orbit { position: absolute; border: 1px solid #e7a9c644; border-radius: 50%; width: 92%; height: 92%; transform: rotate(-22deg); }
 .orbit-two { width: 105%; height: 72%; transform: rotate(35deg); border-color: #a99be555; }
 .hero-index { position: absolute; bottom: 0; right: 0; color: #c8b5cc; font-size: 10px; letter-spacing: .2em; }
 .home-bottom { position: absolute; bottom: 28px; left: clamp(28px,5vw,72px); right: clamp(28px,5vw,72px); display: flex; justify-content: space-between; color: #9b91a3; font-size: 9px; letter-spacing: .18em; }
